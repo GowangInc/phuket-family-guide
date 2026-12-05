@@ -64,7 +64,7 @@
 <section class="tips" aria-labelledby="tips-title"><div><div class="eyebrow">A few things to know</div><h2 id="tips-title">Before we head out</h2><p>Keep plans flexible and check the details before setting off.</p></div><ul><li>For beach days, follow lifeguard advice and stay out of the water when red flags are flying.</li><li>For boat trips, check weather, minimum ages and correctly fitted child life jackets.</li><li>Opening hours, prices and child restrictions can change. The links on each card lead to more details.</li><li>Saved ideas stay on this browser and device; they aren’t shared automatically with the rest of the family.</li></ul></section>
 </main><footer class="wrap footer"><p>Details checked December 2026</p><p><a href="https://github.com/GowangInc/phuket-family-guide/edit/main/places.js" target="_blank" rel="noopener noreferrer">Edit added places and prices ↗</a> · <a href="https://github.com/GowangInc/phuket-family-guide/edit/main/index.html" target="_blank" rel="noopener noreferrer">Edit the guide ↗</a></p></footer>
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
-<script src="places.js?v=4"></script>
+<script src="places.js?v=5"></script>
 <script>
 // EDITING: Keep every existing id unchanged when editing text or reordering entries: favourites use it.
 // To add a place, give it a unique id, its location and photo details, and a price in places.js.
@@ -283,7 +283,7 @@ window.addEventListener('DOMContentLoaded', () => {
    const name = document.createElement('strong'); name.textContent = place.title;
    const popupDetail=document.createElement('span'); popupDetail.className='popup-detail'; popupDetail.textContent=km.textContent;
    popup.append(photo(place,'popup-photo'),name,popupDetail);
-   if (!lodgings) popup.append(priceLine(place.id));
+   if (!lodgings) popup.append(priceLine(place.id),tip.cloneNode(true));
    popup.append(links.cloneNode(true));
    pin.bindPopup(popup);
    pin.on('popupopen', () => choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button))));
