@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<title>Little adventures in Phuket</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+:root{--ink:#193b39;--muted:#586e67;--paper:#f8f6ee;--white:#fffefa;--teal:#17645c;--line:#dbe2d6;--orange:#cc6448;--shadow:0 9px 32px #2449420a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button,a{touch-action:manipulation}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e79345;outline-offset:3px}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:700;letter-spacing:.02em;font-size:15px;display:flex;align-items:center;gap:10px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:white;font-family:Fraunces,serif;font-size:21px}.toplink{font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid #9ebbb1;padding-bottom:4px}.hero{background:#d5e9df;border-radius:22px;min-height:365px;overflow:hidden;position:relative;display:flex;align-items:center}.hero-copy{position:relative;z-index:1;max-width:630px;padding:55px 5.5%}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:#356d5f}.hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(47px,6vw,77px);letter-spacing:-.055em;line-height:.99;margin:16px 0 19px;font-weight:600}.hero h1 em{color:#ce694e;font-weight:500}.hero p{font-size:16px;line-height:1.7;max-width:440px;margin:0;color:#395c54}.hero-art{position:absolute;right:0;top:0;height:100%;width:49%}.hero-art svg{width:100%;height:100%;display:block}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;padding:58px 0 23px}.intro h2,.section-title{font-family:Fraunces,Georgia,serif;letter-spacing:-.035em;font-weight:600;margin:8px 0 0;font-size:clamp(31px,4vw,42px)}.intro p{max-width:350px;color:var(--muted);font-size:14px;line-height:1.6;margin:0}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-bottom:20px}.chip{border:1px solid var(--line);background:var(--white);border-radius:99px;padding:9px 15px;color:#49645c;cursor:pointer;font-size:13px;font-weight:700}.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}.search{margin-left:auto;position:relative}.search input{width:230px;padding:10px 14px 10px 36px;border:1px solid var(--line);border-radius:99px;background:var(--white);color:var(--ink);font-size:13px}.search:before{content:'⌕';position:absolute;left:14px;top:4px;font-size:23px;color:#638076}.resultline{font-size:12px;color:#71857b;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--white);border:1px solid #e5e9df;border-radius:17px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.card-art{height:125px;position:relative;overflow:hidden;padding:17px 19px;display:flex;justify-content:space-between;align-items:flex-start}.card-art:before,.card-art:after{content:'';position:absolute;border-radius:50%;pointer-events:none}.card-art:before{width:190px;height:190px;right:-25px;top:32px;background:#ffffff3b}.card-art:after{width:120px;height:120px;right:80px;top:78px;background:#ffffff52}.card-art[data-kind='Nature']{background:#cce5d3}.card-art[data-kind='Beach']{background:#c7e8e6}.card-art[data-kind='Culture']{background:#f4dac7}.card-art[data-kind='Play']{background:#f3e6b8}.card-art[data-kind='Food']{background:#efcfbf}.art-label{position:relative;z-index:1;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#436b60}.art-number{position:absolute;right:19px;bottom:2px;font-family:Fraunces,Georgia,serif;font-size:76px;line-height:1;color:#fff9;z-index:1}.save{position:relative;z-index:2;border:0;background:#fffdf7e8;color:#315c51;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center}.save svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}.save[aria-pressed=true]{background:#be604a;color:white}.save[aria-pressed=true] svg{fill:currentColor}.card-body{padding:20px;display:flex;flex-direction:column;flex:1}.place{font-size:11px;color:#8b7662;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.card h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.025em;font-weight:600;font-size:24px;line-height:1.15;margin:8px 0 10px}.desc{font-size:14px;line-height:1.6;color:#536b62;margin:0}.note{font-size:12px;line-height:1.55;color:#755e4e;background:#f8f3e9;padding:10px 12px;border-radius:8px;margin:16px 0}.card-footer{display:flex;gap:16px;align-items:center;margin-top:auto;padding-top:5px}.card-footer a{font-size:12px;font-weight:700;text-decoration:none;color:var(--teal)}.card-footer a:hover{text-decoration:underline}.empty{display:none;grid-column:1/-1;padding:50px 10px;text-align:center;color:var(--muted)}.tips{margin:70px 0 40px;background:#eadbc5;border-radius:18px;padding:32px 36px;display:grid;grid-template-columns:1fr 2fr;gap:32px}.tips h2{font-family:Fraunces,Georgia,serif;font-size:30px;letter-spacing:-.03em;margin:7px 0}.tips p,.tips li{font-size:13px;line-height:1.7;color:#615b4b}.tips ul{margin:0;padding-left:20px;columns:2;column-gap:40px}.tips li{break-inside:avoid;margin-bottom:8px}.footer{border-top:1px solid var(--line);padding:24px 0 36px;display:flex;justify-content:space-between;gap:20px;color:#72847a;font-size:12px;line-height:1.6}.footer a{font-weight:700;color:var(--teal)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{width:48%;opacity:.8}.hero-copy{max-width:64%}.tips{grid-template-columns:1fr;gap:5px}}@media(max-width:580px){.wrap{width:min(100% - 30px,1180px)}.topbar{height:66px}.hero{min-height:420px;align-items:flex-start}.hero-copy{max-width:100%;padding:34px 26px 180px}.hero h1{font-size:49px}.hero p{font-size:14px}.hero-art{width:100%;height:185px;top:auto;bottom:0;opacity:1}.intro{padding-top:42px;display:block}.intro p{margin-top:12px}.search{margin:5px 0 0;width:100%}.search input{width:100%}.grid{grid-template-columns:1fr}.card-art{height:110px}.tips{margin-top:48px;padding:25px}.tips ul{columns:1}.footer{display:block}.footer p{margin:0 0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.topnav{display:flex;gap:16px}.walks{margin-top:48px}.walks .intro{padding-top:0}.map-toolbar{margin-bottom:14px}.walk-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}.walk-map{height:455px;background:#d5e9df;border:1px solid var(--line);border-radius:16px;isolation:isolate}.walk-list{display:grid;gap:8px;padding:0;margin:0;list-style:none}.walk-stop{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.walk-stop:has(button[aria-pressed=true]){border-color:var(--teal);background:#edf6ef}.walk-stop button{background:none;color:var(--ink);border:0;font-weight:700;cursor:pointer;text-align:left;padding:3px 0}.walk-stop p{font-size:13px;line-height:1.5;color:var(--muted);margin:4px 0 6px}.walk-stop a,.walk-map a{color:var(--teal)}.walk-stop a{font-size:12px;font-weight:700}.map-pin{background:var(--teal);color:white;border:2px solid white;border-radius:50%;font:700 14px/24px 'DM Sans',sans-serif;text-align:center;box-shadow:0 2px 6px #123a3580}.map-pin:focus-visible{outline:3px solid #e79345;outline-offset:3px}.map-note{font-size:13px;line-height:1.6;color:var(--muted)}.tips a{font-weight:700}.walk-map[hidden]{display:none}@media(max-width:700px){.walk-layout{grid-template-columns:1fr}.walk-map{height:325px}.toplink{font-size:12px}}@media(max-width:390px){.topnav{gap:10px}.brand{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="wrap topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">p</span> THE PHUKET FIELD GUIDE</div><nav class="topnav" aria-label="On this page"><a class="toplink" href="#explore">Explore ↓</a><a class="toplink" href="#walks">Walks ↓</a><a class="toplink" href="#scams">Scams ↓</a></nav></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">A little guide for the whole family</div><h1 id="hero-title">Little adventures,<br><em>big memories.</em></h1><p>Beaches, wildlife, good food and places to play. A collection of ideas for exploring Phuket together, at our own pace.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 550 365" preserveAspectRatio="xMidYMax slice"><circle cx="370" cy="82" r="43" fill="#efb278"/><path d="M0 253 Q120 195 235 244 T550 209 V365 H0Z" fill="#80b9ab"/><path d="M0 283 Q120 250 245 280 T550 249 V365 H0Z" fill="#4f9d92"/><path d="M0 315 Q148 287 290 320 T550 292 V365 H0Z" fill="#eed5ae"/><path d="M385 320 Q402 249 393 176" fill="none" stroke="#896d4e" stroke-width="11" stroke-linecap="round"/><path d="M393 182 Q345 136 309 164 Q361 160 393 190 M394 184 Q375 126 341 122 Q366 145 391 193 M394 184 Q417 128 458 136 Q420 155 394 193 M394 185 Q446 155 482 183 Q431 176 395 195" fill="#3c816e" stroke="#3c816e" stroke-width="4" stroke-linejoin="round"/><path d="M205 259 q19 -13 35 0 q-18 3 -35 0 M125 290 q15 -10 30 0" stroke="#fff9" stroke-width="3" fill="none"/></svg></div></section>
+<section id="explore" aria-labelledby="explore-title"><div class="intro"><div><div class="eyebrow">Find your kind of day</div><h2 id="explore-title">A pocketful of possibilities</h2></div><p>No itinerary, no rush. Browse the ideas, save your favourites and see what takes your fancy.</p></div><div class="toolbar" role="group" aria-label="Filter activities"><button class="chip" type="button" data-filter="All" aria-pressed="true">All ideas</button><button class="chip" type="button" data-filter="Nature" aria-pressed="false">Nature</button><button class="chip" type="button" data-filter="Beach" aria-pressed="false">Beach</button><button class="chip" type="button" data-filter="Play" aria-pressed="false">Play</button><button class="chip" type="button" data-filter="Culture" aria-pressed="false">Culture</button><button class="chip" type="button" data-filter="Food" aria-pressed="false">Food</button><button class="chip" type="button" data-filter="Saved" aria-pressed="false">♥ Saved <span id="saved-count">0</span></button><label class="search"><span class="sr-only">Search activities</span><input id="search" type="search" placeholder="Search the guide…"></label></div><p class="resultline" id="result-count" aria-live="polite"></p><div class="grid" id="grid"><div class="empty" id="empty">No ideas found. Try another filter or search.</div></div></section>
+<section id="walks" class="walks" aria-labelledby="walk-title">
+ <div class="intro"><div><div class="eyebrow">Close to home base</div><h2 id="walk-title">Explore on foot</h2></div><p>Switch neighbourhoods and tap a pin or stop. Walking directions open in Google Maps from wherever you choose to start.</p></div>
+ <div class="map-toolbar" role="group" aria-label="Neighbourhood"><button type="button" class="chip" data-walk="Kata" aria-pressed="true">Kata</button> <button type="button" class="chip" data-walk="Patong" aria-pressed="false">Patong</button></div>
+ <p class="map-note" id="walk-note"></p>
+ <div class="walk-layout"><div id="walk-map" class="walk-map" role="region" aria-label="Walkable places map"></div><ol class="walk-list" id="walk-list" aria-label="Walkable stops"></ol></div>
+ <p class="map-note">Pavements and crossings vary. Allow extra time with children, and use a ride back if the longer walk stops being fun.</p>
+</section>
+<section class="tips" aria-labelledby="reddit-title"><div><div class="eyebrow">From other travellers</div><h2 id="reddit-title">What people recommend</h2><p>First-hand tips and walk-throughs for a feel for the place. Check the attraction’s own site for current rules and prices.</p></div><ul>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1un49l3/heading_to_kata_with_the_family_nok_touristy/">Kata with kids</a>: a commenter suggested staying close for beach mornings and saving Nai Harn and Rawai for a half-day out.</li>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1o6rif8/kamala_vs_kata_vs_karon_which_is_better_for_a/">Walking around Kata</a>: readers note the beachfront path and the resort frontage between town and sand. <a href="https://captainphuket.com/en/attractions/kata-beach">Check the two public entrances</a>.</li>
+ <li><a href="https://www.reddit.com/r/ThailandTourism/comments/1j4755e/">A family’s Phuket trip</a>: Dino Park, Carnival Magic and pancake stands were hits; crowded pavements were a downside.</li>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1l5h3kq/">North Patong</a>: one regular liked the food carts north of Loma Park. Carts vary; use the park food court as a backup.</li>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1spp0bj/where_do_the_locals_eat_in_patong/">Eating beyond Patong Beach Road</a>: commenters mentioned Banzaan market, Jungceylon’s food court and small inland Thai eateries.</li>
+ <li><strong>See before you go:</strong> <a href="https://www.youtube.com/watch?v=t543KFe258Q">Kata Walking Street video</a> · <a href="https://www.youtube.com/watch?v=oUe4_ToWnRE">Banzaan food stroll</a>.</li>
+</ul></section>
+<section id="scams" class="tips" aria-labelledby="scam-title"><div><div class="eyebrow">Travel notes · checked 5 December 2026</div><h2 id="scam-title">Scams &amp; things to watch</h2><p>Based on the <a href="https://www.touristpolice.go.th/post/tpbnews2026103101">31 October 2026 Tourist Police advisory</a> and other travel guidance.</p></div><ul>
+ <li><strong>Fake arrival-card sites.</strong> Thailand’s digital arrival card is free. Use <a href="https://tdac.immigration.go.th/">tdac.immigration.go.th</a> directly. <a href="https://www.khaosodenglish.com/tourism/2026/03/29/10-of-foreign-arrivals-used-fake-tdac-sites-immigration-warns/">Immigration renewed its warning in March 2026</a>.</li>
+ <li><strong>Jet-ski and boat rental disputes.</strong> Photograph existing damage and read the rental terms. Never leave a passport as a deposit. <a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security">UK travel advice</a>.</li>
+ <li><strong>Unofficial rides and unclear fares.</strong> Use an <a href="https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/344719">official airport taxi service</a>, an app or a prearranged transfer. Confirm the total fare or meter before leaving.</li>
+ <li><strong>“That attraction is closed.”</strong> Confirm with the venue before accepting an alternative tour, shop stop or ride. Walk away from pressure to buy gems or tailoring.</li>
+ <li><strong>Hidden charges.</strong> Check the total before ordering seafood by weight or agreeing to a tour. In nightlife venues, check drink prices and keep track of what you order.</li>
+ <li><strong>Unexpected payment links or QR codes.</strong> Contact the business independently before paying. In a payment app, check the recipient and amount. Never share PINs or one-time codes.</li>
+ <li><strong>Need help?</strong> Tourist Police: <a href="tel:1155">1155</a>. Emergency: <a href="tel:191">191</a>. If you shared banking details or sent money to a scammer, call your bank using its official number.</li>
+</ul></section>
+<p id="storage-status" role="status" class="resultline"></p>
+<section class="tips" aria-labelledby="tips-title"><div><div class="eyebrow">A few things to know</div><h2 id="tips-title">Before we head out</h2><p>Keep plans flexible and check the details before setting off.</p></div><ul><li>For beach days, follow lifeguard advice and stay out of the water when red flags are flying.</li><li>For boat trips, check weather, minimum ages and correctly fitted child life jackets.</li><li>Opening hours, prices and child restrictions can change. The links on each card lead to more details.</li><li>Saved ideas stay on this browser and device; they aren’t shared automatically with the rest of the family.</li></ul></section>
+</main><footer class="wrap footer"><p>Details checked December 2026</p><p><a href="https://github.com/GowangInc/phuket-family-guide/edit/main/index.html" target="_blank" rel="noopener noreferrer">Edit this guide on GitHub ↗</a></p></footer>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<script>
+// EDITING: Keep every existing id unchanged when editing text or reordering entries: favourites use it.
+// Add an entry by copying one and assigning a new, unique id. Never reuse an old id for a different place.
+// Removed places disappear from the guide but their saved IDs remain if the same place is later restored.
+const activities = [
+{id:'kata-beach', title:'Kata Beach', area:'Kata', kind:'Beach', description:'Sandcastles, a paddle and a slow morning by the sea. Pick a shady spot and let the day unfold.', note:'Swim only when conditions are safe and follow lifeguard flags.', source:'https://www.tourismthailand.org/Attraction/kata-beach', map:'Kata Beach Phuket'},
+{id:'dino', title:'Dino Park mini golf', area:'Kata / Karon', kind:'Play', description:'An 18-hole mini-golf course through a prehistoric garden of dinosaurs, caves and waterfalls.', note:'Child tickets are listed for ages 3–12. Online tickets are non-refundable.', source:'https://ticket.dinopark.com/', map:'Dino Park Mini Golf Phuket'},
+{id:'elephants', title:'Elephant sanctuary', area:'Paklok', kind:'Nature', description:'Watch rescued elephants wander and forage from a forest canopy walkway, with guides to introduce the herd.', note:'The 90-minute tour welcomes all ages. Observation only; book ahead.', source:'https://www.phuketelephantsanctuary.org/canopy-walkway-tour/', map:'Phuket Elephant Sanctuary meeting point Paklok'},
+{id:'old-town', title:'Phuket Old Town', area:'Phuket Town', kind:'Culture', description:'Wander among colourful shophouses, look for murals and stop for something delicious along Thalang Road.', note:'The Sunday walking street is listed for 4–10 pm; an early visit suits little legs.', source:'https://www.tourismthailand.org/Attraction/phuket-old-town', map:'Thalang Road Phuket Old Town'},
+{id:'aquaria', title:'Aquaria Phuket', area:'Phuket Town', kind:'Nature', description:'An indoor underwater world with ocean tunnels, rays and plenty to spot on a hot or rainy day.', note:'Inside Central Phuket Floresta; allow around 1¾ hours.', source:'https://www.aquaria-phuket.com/', map:'Aquaria Phuket Central Floresta'},
+{id:'farm', title:'Old Phuket Farm', area:'Thalang', kind:'Nature', description:'Try tin panning, see rubber tapping, taste Phuket pineapple and discover traditional farming.', note:'The guided visit takes about 90 minutes. Book ahead; ask about activities for younger children.', source:'https://www.oldphuketfarm.com/activities', map:'Old Phuket Farm'},
+{id:'viewpoint', title:'Karon Viewpoint', area:'South of Kata', kind:'Nature', description:'A short stop for a sweeping view over Kata Noi, Kata and Karon. Bring the camera and count the bays.', note:'A roadside viewpoint; pair it with another south-coast stop.', source:'https://www.tourismthailand.org/Attraction/karon-viewpoint', map:'Karon Viewpoint Phuket'},
+{id:'rawai', title:'Rawai seafood market', area:'Rawai', kind:'Food', description:'Choose local seafood at the market, then take it to a participating restaurant to cook for a shared meal.', note:'Agree both the seafood price and the separate cooking charge first.', source:'https://www.phuket101.net/rawai-seafood-market/', map:'Rawai Seafood Market Phuket'},
+{id:'gibbons', title:'Meet the gibbons', area:'Paklok', kind:'Nature', description:'Learn how rescued gibbons are cared for and prepared for life back in the forest at a rehabilitation project.', note:'Advance booking required; no animal contact. Separate park entrance fee is cash only.', source:'https://www.gibbonproject.org/visit-us/booking/', map:'Gibbon Rehabilitation Project Phuket'},
+{id:'andamanda', title:'Andamanda water park', area:'Kathu', kind:'Play', description:'Pools, slides and splash zones for a big, energetic water day, with places to take a break between swims.', note:'Tickets and individual rides have height rules. Check what each child can use before booking.', source:'https://www.andamandaphuket.com/booking', map:'Andamanda Phuket'},
+{id:'batik', title:'Paint your own batik', area:'Patong / Phuket Town', kind:'Culture', description:'Try a colourful local art form and make a piece of batik to take home as a souvenir.', note:'Ask the studio whether the youngest child can join and confirm the session price.', source:'https://batikmasterclass.com/', map:'Phuket Batik Master Class Old Town'},
+{id:'turtles', title:'Mai Khao turtles', area:'Mai Khao', kind:'Nature', description:'Visit a small turtle conservation centre and learn about sea turtles and the people helping to care for them.', note:'A longer trip north. The host lists typical visits Tuesday–Saturday; confirm before travelling.', source:'https://www.marriott.com/en-us/hotels/hktjw-jw-marriott-phuket-resort-and-spa/experiences/', map:'Mai Khao Marine Turtle Foundation'},
+{id:'kidzooona', title:'Kidzooona', area:'Patong', kind:'Play', description:'An indoor playground with pretend shops, slides, a ball pit and creative play for a break from the heat.', note:'At Jungceylon, third floor. The mall describes it as suitable for ages 1–8.', source:'https://www.jungceylon.com/th/explore/top-activities-for-kids-to-do-at-jungceylon-phuket', map:'Kidzooona Jungceylon Phuket'},
+{id:'kamala', title:'Kamala Beach', area:'Kamala', kind:'Beach', description:'A change of beach scenery for a gentle walk, sand play and a meal by the water.', note:'Beach and swimming conditions change; check flags and local advice.', source:'https://www.tourismthailand.org/Attraction/kamala-beach', map:'Kamala Beach Phuket'},
+{id:'carnival', title:'Carnival Magic', area:'Kamala', kind:'Play', description:'An evening of elaborate parade floats, lights and a colourful fairground atmosphere.', note:'A late and lively outing. Check show dates, noise and ticket conditions for the children.', source:'https://carnivalmagic.fun/eng/faq.php', map:'Carnival Magic Phuket'},
+{id:'chalong', title:'Wat Chalong', area:'Chalong', kind:'Culture', description:'Visit one of Phuket’s best-known temples and take a quiet look at its ornate buildings and grounds.', note:'An active place of worship: dress respectfully and cover shoulders and knees.', source:'https://www.tourismthailand.org/Trip-Planner/Suggestion-Detail/recommended-route-for-one-day-3', map:'Wat Chalong Phuket'},
+{id:'nai-yang', title:'Nai Yang Beach', area:'North Phuket', kind:'Beach', description:'A beach beside Sirinat National Park, with room for a walk, sand play and a change of pace.', note:'A longer trip north. Check park access and swimming conditions on the day.', source:'https://www.tourismthailand.org/Attraction/sirinart-national-park', map:'Nai Yang Beach Phuket'},
+{id:'nai-harn', title:'Nai Harn Beach', area:'South Phuket', kind:'Beach', description:'A southern beach for sand play and a coastal outing, suggested in a family discussion on Reddit.', note:'Pair it with Rawai or a viewpoint. Follow lifeguard advice and beach flags.', source:'https://www.phuket.go.th/eng/Beaches-Nai%20Harn%20Beach.php', map:'Nai Harn Beach Phuket'},
+{id:'kata-market', title:'Kata Night Market', area:'Kata', kind:'Food', description:'Browse covered food stalls for fruit, noodles and sweet roti, with something different for everyone.', note:'A flexible dinner stop; bring cash and check opening hours on the day.', source:'https://www.phuket101.net/kata-night-market/', map:'Kata Night Market Phuket'},
+{id:'loma-park', title:'Loma Park & beachfront snacks', area:'Patong', kind:'Beach', description:'A shaded break along north Patong Beach, with a food court and street carts in the area.', note:'Carts come and go. The food court is an easy fallback.', source:'https://www.phuket101.net/loma-park-in-patong-beach/', map:'Loma Park Patong Phuket'},
+{id:'banzaan', title:'Banzaan Fresh Market', area:'Patong', kind:'Food', description:'Fruit, seafood and street snacks just behind Jungceylon, with a covered market building.', note:'Ask the price by weight and any cooking charge before ordering.', source:'https://mapcarta.com/W557157422', map:'Banzaan Fresh Market Patong Phuket'}
+];
+const grid = document.querySelector('#grid');
+const empty = document.querySelector('#empty');
+const search = document.querySelector('#search');
+const count = document.querySelector('#result-count');
+const savedCount = document.querySelector('#saved-count');
+const buttons = [...document.querySelectorAll('[data-filter]')];
+// Keep this key and the site's web address unchanged across updates to preserve device-local favourites.
+const storageKey = 'phuket-guide-favourites-v1';
+let saved = new Set();
+try { const value = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Array.isArray(value)) saved = new Set(value); } catch (_) { document.querySelector('#storage-status').textContent = 'This browser cannot access saved favourites. You can still browse the guide.'; }
+let filter = 'All';
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
+function render() {
+ const q = search.value.trim().toLowerCase();
+ const visible = activities.filter(a => (filter === 'All' || (filter === 'Saved' ? saved.has(a.id) : a.kind === filter)) && [a.title,a.area,a.kind,a.description,a.note].join(' ').toLowerCase().includes(q));
+ grid.querySelectorAll('.card').forEach(card => card.remove());
+ visible.forEach(a => {
+  const card = document.createElement('article'); card.className = 'card';
+  const art = document.createElement('div'); art.className = 'card-art'; art.dataset.kind = a.kind;
+  const label = document.createElement('span'); label.className = 'art-label'; label.textContent = a.kind + ' / Phuket';
+  const num = document.createElement('span'); num.className = 'art-number'; num.setAttribute('aria-hidden','true'); num.textContent = String(activities.indexOf(a) + 1).padStart(2,'0');
+  const save = document.createElement('button'); save.className = 'save'; save.type = 'button'; save.innerHTML = heart; save.setAttribute('aria-pressed', String(saved.has(a.id))); save.setAttribute('aria-label', (saved.has(a.id) ? 'Remove ' : 'Save ') + a.title + (saved.has(a.id) ? ' from favourites' : ' to favourites'));
+  save.addEventListener('click', () => { if(saved.has(a.id)) saved.delete(a.id); else saved.add(a.id); try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch (_) { document.querySelector('#storage-status').textContent = 'Your browser could not save favourites; they may disappear when you leave.'; } render(); const next = [...grid.querySelectorAll('.save')].find(button => button.dataset.id === a.id); (next || document.querySelector('[data-filter=\"Saved\"]')).focus(); });
+  save.dataset.id = a.id;
+  art.append(label,num,save);
+  const body = document.createElement('div'); body.className = 'card-body';
+  const place = document.createElement('span'); place.className = 'place'; place.textContent = a.area;
+  const title = document.createElement('h3'); title.textContent = a.title;
+  const desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = a.description;
+  const note = document.createElement('p'); note.className = 'note'; note.textContent = a.note;
+  const footer = document.createElement('div'); footer.className = 'card-footer';
+  const source = document.createElement('a'); source.href = a.source; source.target = '_blank'; source.rel = 'noopener noreferrer'; source.textContent = 'More details ↗'; source.setAttribute('aria-label','More details about ' + a.title);
+  const map = document.createElement('a'); map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a.map); map.target = '_blank'; map.rel = 'noopener noreferrer'; map.textContent = 'Find on map ↗'; map.setAttribute('aria-label','Find ' + a.title + ' on map');
+  footer.append(source,map); body.append(place,title,desc,note,footer); card.append(art,body); grid.insertBefore(card, empty);
+ });
+ empty.style.display = visible.length ? 'none' : 'block';
+ count.textContent = `${visible.length} ${visible.length === 1 ? 'idea' : 'ideas'} to explore`;
+ savedCount.textContent = [...saved].filter(id => activities.some(a => a.id === id)).length;
+}
+buttons.forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button))); render(); }));
+search.addEventListener('input', render);
+render();
+</script>
+<script>
+// Public landmarks only. Each pin has a label, map coordinates, and a short walking note.
+const walks = {
+ Kata: {
+  note: 'Use Pak Bang Road for the south beach entrance, or the canal lane for the north entrance. Don’t count on a shortcut through Club Med. Dino Park and the market are longer strolls from south Kata.',
+  stops: [
+   ['Kata Beach · south access', 7.81680, 98.29943, 'Public beach access at Pak Bang Road. Start here for sand play.'],
+   ['Kata Beach Community Park', 7.81720, 98.29984, 'A green-space stop beside the south beach approach.'],
+   ['Kata Beach · north access', 7.82621, 98.29597, 'Public lane by the canal. Stay clear of the canal outlet when swimming.'],
+   ['Kata Night Market', 7.82760, 98.29956, 'Covered food stalls and snacks; look for the market off Taina Road.'],
+   ['Dino Park Mini Golf', 7.82847, 98.29547, 'Between Kata and Karon, a longer stroll via the north end.']
+  ]
+ },
+ Patong: {
+  note: 'Loma Park and the north beachfront are the short stops. The mall and market are farther inland; use Rat-U-Thit Road if you’d rather avoid walking along Bangla Road.',
+  stops: [
+   ['Loma Park', 7.90001, 98.29680, 'Shady beachfront park and a handy stop for snacks.'],
+   ['North Patong Beach', 7.90211, 98.29615, 'Walk north along the beachfront; look for food carts if they’re out.'],
+   ['Jungceylon · Kidzooona', 7.89121, 98.29961, 'Indoor play on the third floor, plus toilets and places to eat.'],
+   ['Banzaan Fresh Market', 7.89117, 98.30173, 'Behind Jungceylon. A good stop for fruit, roti and other snacks.'],
+   ['Briley Chicken and Rice', 7.89469, 98.30526, 'An inland food stop mentioned on r/phuket; check opening hours before walking.']
+  ]
+ }
+};
+window.addEventListener('DOMContentLoaded', () => {
+ const mapElement = document.querySelector('#walk-map');
+ const list = document.querySelector('#walk-list');
+ const note = document.querySelector('#walk-note');
+ const tabs = [...document.querySelectorAll('[data-walk]')];
+ const map = window.L ? L.map(mapElement, {scrollWheelZoom:false}) : null;
+ const pins = map && L.layerGroup().addTo(map);
+ if (map) {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+   maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+ } else mapElement.hidden = true;
+ function showArea(area) {
+  const {note: areaNote, stops} = walks[area];
+  tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.walk === area)));
+  note.textContent = areaNote;
+  map?.fitBounds(stops.map(([,lat,lng]) => [lat,lng]), {padding:[28,28], maxZoom:16});
+  pins?.clearLayers();
+  list.replaceChildren();
+  const choices = [];
+  stops.forEach(([title, lat, lng, detail], index) => {
+   const stop = document.createElement('li'); stop.className = 'walk-stop';
+   const button = document.createElement('button'); button.type = 'button'; button.textContent = `${index + 1}. ${title}`; button.setAttribute('aria-pressed','false');
+   choices.push(button);
+   const tip = document.createElement('p'); tip.textContent = detail;
+   const directions = document.createElement('a');
+   directions.href = `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${lat},${lng}`;
+   directions.target = '_blank'; directions.rel = 'noopener noreferrer'; directions.textContent = 'Walking directions ↗';
+   directions.setAttribute('aria-label', `Walking directions to ${title}`);
+   stop.append(map ? button : document.createTextNode(button.textContent), tip, directions);
+   list.append(stop);
+   if (!map) return;
+   const icon = L.divIcon({className:'map-pin', html:String(index + 1), iconSize:[28,28]});
+   const pin = L.marker([lat,lng], {icon, title, alt:title, zIndexOffset:stops.length - index}).addTo(pins);
+   pin.getElement().setAttribute('aria-label', title);
+   const popup = document.createElement('div');
+   const name = document.createElement('strong'); name.textContent = title;
+   const link = directions.cloneNode(true);
+   popup.append(name, document.createElement('br'), link);
+   pin.bindPopup(popup);
+   pin.on('popupopen', () => choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button))));
+   pin.on('popupclose', () => button.setAttribute('aria-pressed','false'));
+   button.addEventListener('click', () => { map.panTo(pin.getLatLng()); pin.openPopup(); });
+  });
+ }
+ tabs.forEach(tab => tab.addEventListener('click', () => showArea(tab.dataset.walk)));
+ showArea('Kata');
+});
+</script>
+</body>
+</html>
