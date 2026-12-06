@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f6ee">
-<title>Little adventures in Phuket</title>
+<title data-zh="普吉岛亲子旅行指南">Little adventures in Phuket</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <style>
@@ -17,77 +17,85 @@
 .card-art[data-kind='Restaurant']{background:#efcfbf}.card-art[data-kind='Boat']{background:#c7e8e6}.boat-guide{margin-top:40px}.boat-guide .intro{padding-top:0}.boat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.boat-option{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:17px 18px}.boat-option h3{font-size:16px;margin:0 0 6px}.boat-option p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}.boat-option a,.boat-guide .map-note a{color:var(--teal);font-weight:700}.boat-guide p.map-note{background:#e5eee6;border-radius:10px;padding:12px 14px}@media(max-width:580px){.boat-grid{grid-template-columns:1fr}}
 .card-body .price,.walk-stop .price,.leaflet-popup-content .price,.boat-option .price{margin:4px 0 8px;color:var(--teal);font-size:13px;font-weight:700;line-height:1.4}
 .card-art[data-kind='Animals']{background:#dbe8d4}.card-art[data-kind='Temples']{background:#f2e3cd}.card-body .welfare,.walk-stop .welfare,.leaflet-popup-content .welfare{font-size:13px;line-height:1.45;margin:5px 0 8px;color:var(--ink)}
-@media(max-width:390px){.topnav{flex-wrap:wrap;justify-content:flex-end}}
+.topbar{display:grid;grid-template-columns:auto 1fr auto;height:auto;min-height:76px;gap:10px 16px}.topnav{justify-self:end}.lang-toggle{white-space:nowrap;min-height:44px;padding-inline:12px;color:var(--teal)}
+@media(max-width:700px){.topbar{height:auto;grid-template-columns:1fr auto;padding-block:10px}.topnav{grid-column:1/-1;grid-row:2;justify-self:start;flex-wrap:wrap}.lang-toggle{grid-column:2;grid-row:1}}
+html[lang="zh-Hans"] :is(body,.hero h1,.intro h2,.card h3,.tips h2){font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;letter-spacing:normal}
+html[lang="zh-Hans"] .hero h1{line-height:1.16;font-size:clamp(38px,5.4vw,68px)}
 </style>
 </head>
 <body>
-<header class="wrap topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">p</span> THE PHUKET FIELD GUIDE</div><nav class="topnav" aria-label="On this page"><a class="toplink" href="#walks">Walks ↓</a><a class="toplink" href="#boats">Boats ↓</a><a class="toplink" href="#explore">Ideas ↓</a><a class="toplink" href="#scams">Scams ↓</a></nav></header>
+<header class="wrap topbar">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">p</span><span data-zh="普吉岛亲子旅行指南">THE PHUKET FIELD GUIDE</span></div>
+ <nav class="topnav" aria-label="On this page" data-zh-label="本页导航"><a class="toplink" href="#walks" data-zh="地图 ↓">Walks ↓</a><a class="toplink" href="#boats" data-zh="出海 ↓">Boats ↓</a><a class="toplink" href="#explore" data-zh="去哪玩 ↓">Ideas ↓</a><a class="toplink" href="#scams" data-zh="防骗 ↓">Scams ↓</a></nav>
+ <button type="button" id="language-toggle" class="chip lang-toggle" lang="zh-Hans" hidden>简体中文</button>
+</header>
 <main class="wrap">
-<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">A little guide for the whole family</div><h1 id="hero-title">Little adventures,<br><em>big memories.</em></h1><p>Beaches, wildlife, good food and places to play. A collection of ideas for exploring Phuket together, at our own pace.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 550 365" preserveAspectRatio="xMidYMax slice"><circle cx="370" cy="82" r="43" fill="#efb278"/><path d="M0 253 Q120 195 235 244 T550 209 V365 H0Z" fill="#80b9ab"/><path d="M0 283 Q120 250 245 280 T550 249 V365 H0Z" fill="#4f9d92"/><path d="M0 315 Q148 287 290 320 T550 292 V365 H0Z" fill="#eed5ae"/><path d="M385 320 Q402 249 393 176" fill="none" stroke="#896d4e" stroke-width="11" stroke-linecap="round"/><path d="M393 182 Q345 136 309 164 Q361 160 393 190 M394 184 Q375 126 341 122 Q366 145 391 193 M394 184 Q417 128 458 136 Q420 155 394 193 M394 185 Q446 155 482 183 Q431 176 395 195" fill="#3c816e" stroke="#3c816e" stroke-width="4" stroke-linejoin="round"/><path d="M205 259 q19 -13 35 0 q-18 3 -35 0 M125 290 q15 -10 30 0" stroke="#fff9" stroke-width="3" fill="none"/></svg></div></section>
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow" data-zh="给全家人的小指南">A little guide for the whole family</div><h1 id="hero-title"><span data-zh="小小探险，">Little adventures,</span><br><em data-zh="满满回忆。">big memories.</em></h1><p data-zh="去海边、看动物、吃点好吃的，再找个地方痛快玩一场。选几个全家都喜欢的地方，按自己的节奏慢慢逛普吉岛。">Beaches, wildlife, good food and places to play. A collection of ideas for exploring Phuket together, at our own pace.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 550 365" preserveAspectRatio="xMidYMax slice"><circle cx="370" cy="82" r="43" fill="#efb278"/><path d="M0 253 Q120 195 235 244 T550 209 V365 H0Z" fill="#80b9ab"/><path d="M0 283 Q120 250 245 280 T550 249 V365 H0Z" fill="#4f9d92"/><path d="M0 315 Q148 287 290 320 T550 292 V365 H0Z" fill="#eed5ae"/><path d="M385 320 Q402 249 393 176" fill="none" stroke="#896d4e" stroke-width="11" stroke-linecap="round"/><path d="M393 182 Q345 136 309 164 Q361 160 393 190 M394 184 Q375 126 341 122 Q366 145 391 193 M394 184 Q417 128 458 136 Q420 155 394 193 M394 185 Q446 155 482 183 Q431 176 395 195" fill="#3c816e" stroke="#3c816e" stroke-width="4" stroke-linejoin="round"/><path d="M205 259 q19 -13 35 0 q-18 3 -35 0 M125 290 q15 -10 30 0" stroke="#fff9" stroke-width="3" fill="none"/></svg></div></section>
 <section id="walks" class="walks" aria-labelledby="walk-title">
- <div class="intro"><div><div class="eyebrow">From the hotel door</div><h2 id="walk-title">Explore on foot</h2></div><p>Start with things to do near either hotel, or filter for farther outings, animals, temples or meals. Tap a stop for directions, photos and estimated prices.</p></div>
- <div class="map-toolbar"><div role="group" aria-label="Hotel area"><button type="button" class="chip" data-walk="Kata" aria-pressed="true">Kata</button><button type="button" class="chip" data-walk="Patong" aria-pressed="false">Patong</button></div><div role="group" aria-label="Map view"><button type="button" class="chip" data-range="nearby" aria-pressed="true">Nearby activities</button><button type="button" class="chip" data-range="farther" aria-pressed="false">Outings farther out</button><button type="button" class="chip" data-range="Animals" aria-pressed="false">Animals</button><button type="button" class="chip" data-range="Temples" aria-pressed="false">Temples &amp; shrines</button><button type="button" class="chip" data-range="Restaurant" aria-pressed="false">Restaurants</button></div></div>
+ <div class="intro"><div><div class="eyebrow" data-zh="从酒店门口出发">From the hotel door</div><h2 id="walk-title" data-zh="从酒店出发去逛逛">Explore on foot</h2></div><p data-zh="先看看两家酒店附近有什么好玩的，也可以筛选远一点的去处、动物场所、寺庙或餐厅。点地图标记或地名，就能查看路线、照片和参考价格。">Start with things to do near either hotel, or filter for farther outings, animals, temples or meals. Tap a stop for directions, photos and estimated prices.</p></div>
+ <div class="map-toolbar"><div role="group" aria-label="Hotel area" data-zh-label="酒店所在区域"><button type="button" class="chip" data-walk="Kata" aria-pressed="true" data-zh="卡塔">Kata</button><button type="button" class="chip" data-walk="Patong" aria-pressed="false" data-zh="芭东">Patong</button></div><div role="group" aria-label="Map view" data-zh-label="地图筛选"><button type="button" class="chip" data-range="nearby" aria-pressed="true" data-zh="附近活动">Nearby activities</button><button type="button" class="chip" data-range="farther" aria-pressed="false" data-zh="远一点的去处">Outings farther out</button><button type="button" class="chip" data-range="Animals" aria-pressed="false" data-zh="动物">Animals</button><button type="button" class="chip" data-range="Temples" aria-pressed="false" data-zh="寺庙与神祠">Temples &amp; shrines</button><button type="button" class="chip" data-range="Restaurant" aria-pressed="false" data-zh="餐厅">Restaurants</button></div></div>
  <p class="map-note" id="walk-note"></p>
- <div class="walk-layout"><div id="walk-map" class="walk-map" role="region" aria-label="Hotel and activity map"></div><ol class="walk-list" id="walk-list" aria-label="Places near the selected hotel"></ol></div>
- <p class="map-note">The <strong>H</strong> pin marks the hotel. Distances are approximate one-way routes from <a href="https://valhalla.github.io/valhalla/api/matrix/">Valhalla</a> using <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: on foot for nearby stops, by road for trips marked <strong>Ride</strong>. Check crossings and pavements, especially with a stroller.</p>
- <p class="map-note">Prices are in Thai baht (฿). Budget ranges are planning estimates, not quotes; check child rates, taxes, service and transport with the venue.</p>
+ <div class="walk-layout"><div id="walk-map" class="walk-map" role="region" aria-label="Hotel and activity map" data-zh-label="酒店和活动地图"></div><ol class="walk-list" id="walk-list" aria-label="Places near the selected hotel" data-zh-label="从所选酒店出发可去的地方"></ol></div>
+ <p class="map-note"><span data-zh="标有 ">The </span><strong>H</strong><span data-zh=" 的图标代表酒店。单程距离为估算值，由 "> pin marks the hotel. Distances are approximate one-way routes from </span><a href="https://valhalla.github.io/valhalla/api/matrix/">Valhalla</a><span data-zh=" 根据 "> using </span><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a><span data-zh=" 地图数据计算：附近地点按步行路线，标为「">: on foot for nearby stops, by road for trips marked </span><strong data-zh="乘车">Ride</strong><span data-zh="」的地点按行车路线。带婴儿车出门时，特别留意过街点和人行道。">. Check crossings and pavements, especially with a stroller.</span></p>
+ <p class="map-note" data-zh="价格均以泰铢（฿）标示。预算范围仅供参考，请向商家确认儿童票价、税费、服务费和接送费用。">Prices are in Thai baht (฿). Budget ranges are planning estimates, not quotes; check child rates, taxes, service and transport with the venue.</p>
 </section>
 <section class="boat-guide" id="boats" aria-labelledby="boat-title">
- <div class="intro"><div><div class="eyebrow">Islands and reefs</div><h2 id="boat-title">A boat day the kids can enjoy</h2></div><p>Choose a trip that still works if one child stays out of the sea. For the youngest, I’d start with one island and a beach base.</p></div>
+ <div class="intro"><div><div class="eyebrow" data-zh="海岛与珊瑚礁">Islands and reefs</div><h2 id="boat-title" data-zh="带孩子出海怎么玩？">A boat day the kids can enjoy</h2></div><p data-zh="最好选孩子不下水也能玩得开心的行程。带年龄较小的孩子，先考虑只去一座岛、可以在沙滩上休息的路线。">Choose a trip that still works if one child stays out of the sea. For the youngest, I’d start with one island and a beach base.</p></div>
  <div class="boat-grid">
-  <article class="boat-option"><h3><a href="https://nikornmarinetourphuket.com/packages/356">Kahung Beach · shortest crossing ↗</a></h3><p class="price" data-price="kahung-day"></p><p>About 15 minutes by speedboat from Chalong, with beach time and lunch. The offshore snorkel stop is optional: one adult can stay on the beach with the children while others go. The listed return to the pier is around 3 pm.</p></article>
-  <article class="boat-option"><h3><a href="https://nikornmarinetourphuket.com/packages/351">Racha Yai + Kahung · more reef time ↗</a></h3><p class="price" data-price="racha-day"></p><p>Two islands and about 45 minutes to the first stop on the published itinerary. Better if an adult wants more coral time and the children cope well with longer transfers. Ask where a parent can stay with a non-swimmer at the first snorkel stop.</p></article>
-  <article class="boat-option"><h3><a href="https://nikornmarinetourphuket.com/packages/342">Kahung sunset catamaran ↗</a></h3><p class="price" data-price="kahung-sunset"></p><p>An afternoon sail, snorkel stop, beach time and dinner aboard. The listed return is around 7:30 pm. For small children, check that a parent can stay out of the water and that the boat has shade and a usable toilet.</p></article>
-  <article class="boat-option"><h3><a href="https://johngray-seacanoe.com/tour/hong-by-starlight/">Phang Nga Bay · no snorkelling required ↗</a></h3><p class="price" data-price="hong"></p><p>Guide-paddled canoes through limestone coves and caves. A scenery trip with a late finish, not a coral trip. Confirm the youngest child can join each canoe leg or stay aboard with an adult.</p></article>
-  <article class="boat-option"><h3><a href="https://koh-yao-noi.com/en/plan/getting-there/">Koh Yao Noi · village day by boat ↗</a></h3><p class="price" data-price="koh-yao"></p><p>Take a passenger boat from Bang Rong for village food and limestone views. Arrange a ride on the island and confirm the last boat back before leaving Phuket.</p></article>
+  <article class="boat-option"><h3><a href="https://nikornmarinetourphuket.com/packages/356" data-zh="Kahung 海滩 · 船程最短 ↗">Kahung Beach · shortest crossing ↗</a></h3><p class="price" data-price="kahung-day"></p><p data-zh="从查龙码头坐快艇约 15 分钟，有沙滩活动和午餐。离岸浮潜可自由选择：一位大人可以陪孩子留在沙滩，其他人去浮潜。行程表上写的是下午 3 点左右返回码头。">About 15 minutes by speedboat from Chalong, with beach time and lunch. The offshore snorkel stop is optional: one adult can stay on the beach with the children while others go. The listed return to the pier is around 3 pm.</p></article>
+  <article class="boat-option"><h3><a href="https://nikornmarinetourphuket.com/packages/351" data-zh="大皇帝岛＋Kahung 海滩 · 多一些看珊瑚的时间 ↗">Racha Yai + Kahung · more reef time ↗</a></h3><p class="price" data-price="racha-day"></p><p data-zh="一天去两座岛。按行程表，到第一站约需 45 分钟。如果大人想多看一会儿珊瑚、孩子也能适应较长船程，可以选这条路线。提前问清第一处浮潜点有没有地方让一位家长陪不会游泳的孩子休息。">Two islands and about 45 minutes to the first stop on the published itinerary. Better if an adult wants more coral time and the children cope well with longer transfers. Ask where a parent can stay with a non-swimmer at the first snorkel stop.</p></article>
+  <article class="boat-option"><h3><a href="https://nikornmarinetourphuket.com/packages/342" data-zh="Kahung 海滩日落双体帆船 ↗">Kahung sunset catamaran ↗</a></h3><p class="price" data-price="kahung-sunset"></p><p data-zh="下午出航，中途可浮潜、上沙滩，晚餐在船上吃。行程表上写的是晚上 7 点半左右返回。带小孩的话，先确认家长能否陪孩子不下水，以及船上有没有遮阳处和可用的洗手间。">An afternoon sail, snorkel stop, beach time and dinner aboard. The listed return is around 7:30 pm. For small children, check that a parent can stay out of the water and that the boat has shade and a usable toilet.</p></article>
+  <article class="boat-option"><h3><a href="https://johngray-seacanoe.com/tour/hong-by-starlight/" data-zh="攀牙湾 · 不用浮潜 ↗">Phang Nga Bay · no snorkelling required ↗</a></h3><p class="price" data-price="hong"></p><p data-zh="由向导划独木舟，穿过石灰岩小海湾和洞穴。重点是看风景，不是看珊瑚，结束时间也较晚。先确认年纪最小的孩子能否参加每一段划船行程，或由一位大人陪着留在大船上。">Guide-paddled canoes through limestone coves and caves. A scenery trip with a late finish, not a coral trip. Confirm the youngest child can join each canoe leg or stay aboard with an adult.</p></article>
+  <article class="boat-option"><h3><a href="https://koh-yao-noi.com/en/plan/getting-there/" data-zh="小长岛 · 坐客船去村里逛一天 ↗">Koh Yao Noi · village day by boat ↗</a></h3><p class="price" data-price="koh-yao"></p><p data-zh="从 Bang Rong 码头搭客船，去村里吃点当地小吃、看石灰岩风景。先安排好岛上的交通，并在离开普吉岛之前确认末班回程船。">Take a passenger boat from Bang Rong for village food and limestone views. Arrange a ride on the island and confirm the last boat back before leaving Phuket.</p></article>
  </div>
- <p class="map-note"><strong>Before booking:</strong> Nikorn’s three packages list age three in the infant fare; <a href="https://www.bananabeachkohhey.com/packages/everyday">Banana Beach’s Everyday package</a> lists a minimum age of four. A boat ticket is not permission to snorkel. Get a properly fitted life jacket for each child, ask how boarding works, and leave the date flexible if seas are rough. In the water, keep young children within arm’s reach and follow the flags. Don’t stand on, touch or collect coral. <a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security">Water and boat safety guidance ↗</a></p>
+ <p class="map-note"><strong data-zh="预订前：">Before booking:</strong> <span data-zh="Nikorn 的三个套餐都把 3 岁儿童列入幼儿票一栏；">Nikorn’s three packages list age three in the infant fare; </span><a href="https://www.bananabeachkohhey.com/packages/everyday" data-zh="香蕉海滩的 Everyday 套餐">Banana Beach’s Everyday package</a><span data-zh="的最低年龄是 4 岁。能买船票不代表可以浮潜。给每个孩子准备大小合适的救生衣，问清如何上下船。风浪大时，行程日期尽量留有余地。下水后，小孩应始终待在大人伸手就能碰到的范围内，并遵守海滩旗帜提示。不要踩踏、触碰或带走珊瑚。"> lists a minimum age of four. A boat ticket is not permission to snorkel. Get a properly fitted life jacket for each child, ask how boarding works, and leave the date flexible if seas are rough. In the water, keep young children within arm’s reach and follow the flags. Don’t stand on, touch or collect coral. </span><a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security" data-zh="水上与乘船安全指南 ↗">Water and boat safety guidance ↗</a></p>
 </section>
 <section id="explore" aria-labelledby="explore-title">
- <div class="intro"><div><div class="eyebrow">Find your kind of day</div><h2 id="explore-title">A pocketful of possibilities</h2></div><p>Closest to farthest from the nearer hotel. Restaurants have their own filter. Save any place to find it again on this device.</p></div>
- <div class="toolbar" role="group" aria-label="Filter activities">
-  <button class="chip" type="button" data-filter="Activities" aria-pressed="true">Things to do</button>
-  <button class="chip" type="button" data-filter="Animals" aria-pressed="false">Animals</button>
-  <button class="chip" type="button" data-filter="Temples" aria-pressed="false">Temples &amp; shrines</button>
-  <button class="chip" type="button" data-filter="Nature" aria-pressed="false">Nature</button>
-  <button class="chip" type="button" data-filter="Beach" aria-pressed="false">Beach</button>
-  <button class="chip" type="button" data-filter="Play" aria-pressed="false">Play</button>
-  <button class="chip" type="button" data-filter="Culture" aria-pressed="false">Culture</button>
-  <button class="chip" type="button" data-filter="Food" aria-pressed="false">Markets &amp; snacks</button>
-  <button class="chip" type="button" data-filter="Boat" aria-pressed="false">Boat trips</button>
-  <button class="chip" type="button" data-filter="Restaurant" aria-pressed="false">Restaurants</button>
-  <button class="chip" type="button" data-filter="Saved" aria-pressed="false">♥ Saved <span id="saved-count">0</span></button>
-  <label class="search"><span class="sr-only">Search current category</span><input id="search" type="search" placeholder="Search this category…"></label>
+ <div class="intro"><div><div class="eyebrow" data-zh="按兴趣找去处">Find your kind of day</div><h2 id="explore-title" data-zh="今天去哪儿玩？">A pocketful of possibilities</h2></div><p data-zh="每个地点按距较近那家酒店的路程从近到远排列。餐厅可单独筛选。点爱心收藏，下次在这个设备上还能找到。">Closest to farthest from the nearer hotel. Restaurants have their own filter. Save any place to find it again on this device.</p></div>
+ <div class="toolbar" role="group" aria-label="Filter activities" data-zh-label="筛选活动">
+  <button class="chip" type="button" data-filter="Activities" aria-pressed="true" data-zh="全部活动">Things to do</button>
+  <button class="chip" type="button" data-filter="Animals" aria-pressed="false" data-zh="动物">Animals</button>
+  <button class="chip" type="button" data-filter="Temples" aria-pressed="false" data-zh="寺庙与神祠">Temples &amp; shrines</button>
+  <button class="chip" type="button" data-filter="Nature" aria-pressed="false" data-zh="自然">Nature</button>
+  <button class="chip" type="button" data-filter="Beach" aria-pressed="false" data-zh="海滩">Beach</button>
+  <button class="chip" type="button" data-filter="Play" aria-pressed="false" data-zh="游乐">Play</button>
+  <button class="chip" type="button" data-filter="Culture" aria-pressed="false" data-zh="文化体验">Culture</button>
+  <button class="chip" type="button" data-filter="Food" aria-pressed="false" data-zh="市集与小吃">Markets &amp; snacks</button>
+  <button class="chip" type="button" data-filter="Boat" aria-pressed="false" data-zh="出海">Boat trips</button>
+  <button class="chip" type="button" data-filter="Restaurant" aria-pressed="false" data-zh="餐厅">Restaurants</button>
+  <button class="chip" type="button" data-filter="Saved" aria-pressed="false"><span data-zh="♥ 收藏">♥ Saved</span> <span id="saved-count">0</span></button>
+  <label class="search"><span class="sr-only" data-zh="搜索当前分类">Search current category</span><input id="search" type="search" placeholder="Search this category…" data-zh-placeholder="搜索当前分类…"></label>
  </div>
- <p class="map-note" data-guide="Animals" hidden><strong>Start here:</strong> Phuket Elephant Sanctuary’s 90-minute canopy walk welcomes both ages and keeps visitors out of the elephants’ way. The cards distinguish watching from feeding, touching and performing. See World Animal Protection’s guides to <a href="https://www.worldanimalprotection.org/elephant-friendly-tourist-guide">elephant visits</a> and <a href="https://www.worldanimalprotection.org/animals/dolphins">captive dolphin shows</a>.</p>
- <p class="map-note" data-guide="Temples" hidden><strong>Easy first stops:</strong> Wat Kata and Wat Suwan Khiri Wong are walks from the hotels. Pair Jui Tui and Wat Mongkol Nimit with Old Town, or see the half-buried Buddha and Wat Phra Nang Sang on one trip to Thalang. <a href="https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/">Temple etiquette:</a> cover shoulders and knees, remove shoes where indicated, and give worshippers room.</p>
- <p class="resultline" id="result-count" aria-live="polite"></p><div class="grid" id="grid"><div class="empty" id="empty">No ideas found. Try another filter or search.</div></div>
+ <p class="map-note" data-guide="Animals" hidden><strong data-zh="看大象首选：">Start here:</strong> <span data-zh="普吉岛大象保护区的 90 分钟高架步道之旅适合不同年龄的孩子，可以远远观察而不打扰大象。下方每张卡片都注明了是单纯观察，还是有喂食、接触或表演。可参考世界动物保护协会关于">Phuket Elephant Sanctuary’s 90-minute canopy walk welcomes both ages and keeps visitors out of the elephants’ way. The cards distinguish watching from feeding, touching and performing. See World Animal Protection’s guides to </span><a href="https://www.worldanimalprotection.org/elephant-friendly-tourist-guide" data-zh="参观大象场所">elephant visits</a><span data-zh="和"> and </span><a href="https://www.worldanimalprotection.org/animals/dolphins" data-zh="圈养海豚表演">captive dolphin shows</a><span data-zh="的指南。">.</span></p>
+ <p class="map-note" data-guide="Temples" hidden><strong data-zh="先从近处逛起：">Easy first stops:</strong> <span data-zh="住卡塔可以步行去卡塔寺，住芭东可以步行去芭东寺（Wat Suwan Khiri Wong）。逛普吉老城时可顺路去水碓斗母宫和 Wat Mongkol Nimit；往北去他朗，则可一次看完半埋佛像和 Wat Phra Nang Sang。">Wat Kata and Wat Suwan Khiri Wong are walks from the hotels. Pair Jui Tui and Wat Mongkol Nimit with Old Town, or see the half-buried Buddha and Wat Phra Nang Sang on one trip to Thalang. </span><a href="https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/" data-zh="参观寺庙的礼仪：">Temple etiquette:</a><span data-zh="穿遮住肩膀和膝盖的衣服，按提示脱鞋，给礼拜的人留出空间。"> cover shoulders and knees, remove shoes where indicated, and give worshippers room.</span></p>
+ <p class="resultline" id="result-count" aria-live="polite"></p><div class="grid" id="grid"><div class="empty" id="empty" data-zh="没有找到符合条件的地点。试试换个分类或关键词。">No ideas found. Try another filter or search.</div></div>
 </section>
-<section class="tips" aria-labelledby="reddit-title"><div><div class="eyebrow">From other travellers</div><h2 id="reddit-title">What people recommend</h2><p>First-hand tips and walk-throughs for a feel for the place. Check the attraction’s own site for current rules and prices.</p></div><ul>
- <li><a href="https://www.reddit.com/r/phuket/comments/1un49l3/heading_to_kata_with_the_family_nok_touristy/">Kata with kids</a>: a commenter suggested staying close for beach mornings and saving Nai Harn and Rawai for a half-day out.</li>
- <li><a href="https://www.reddit.com/r/phuket/comments/1o6rif8/kamala_vs_kata_vs_karon_which_is_better_for_a/">Walking around Kata</a>: readers note the beachfront path and the resort frontage between town and sand. <a href="https://captainphuket.com/en/attractions/kata-beach">Check the two public entrances</a>.</li>
- <li><a href="https://www.reddit.com/r/ThailandTourism/comments/1j4755e/">A family’s Phuket trip</a>: Dino Park, Carnival Magic and pancake stands were hits; crowded pavements were a downside.</li>
- <li><a href="https://www.reddit.com/r/phuket/comments/1l5h3kq/">North Patong</a>: one regular liked the food carts north of Loma Park. Carts vary; use the park food court as a backup.</li>
- <li><a href="https://www.reddit.com/r/phuket/comments/1spp0bj/where_do_the_locals_eat_in_patong/">Eating beyond Patong Beach Road</a>: commenters mentioned Banzaan market, Jungceylon’s food court and small inland Thai eateries.</li>
- <li><strong>See before you go:</strong> <a href="https://www.youtube.com/watch?v=t543KFe258Q">Kata Walking Street video</a> · <a href="https://www.youtube.com/watch?v=oUe4_ToWnRE">Banzaan food stroll</a>.</li>
+<section class="tips" aria-labelledby="reddit-title"><div><div class="eyebrow" data-zh="其他游客的分享">From other travellers</div><h2 id="reddit-title" data-zh="大家推荐什么？">What people recommend</h2><p data-zh="这些亲身经历和现场视频可以帮你了解当地。最新规定与价格请以场所官网为准。">First-hand tips and walk-throughs for a feel for the place. Check the attraction’s own site for current rules and prices.</p></div><ul>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1un49l3/heading_to_kata_with_the_family_nok_touristy/" data-zh="带娃去卡塔">Kata with kids</a><span data-zh="：有网友建议早上就在附近玩沙，把奈涵和拉威留作半日游。">: a commenter suggested staying close for beach mornings and saving Nai Harn and Rawai for a half-day out.</span></li>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1o6rif8/kamala_vs_kata_vs_karon_which_is_better_for_a/" data-zh="步行逛卡塔">Walking around Kata</a><span data-zh="：网友提到海边小路，以及挡在镇上与沙滩之间的度假村。">: readers note the beachfront path and the resort frontage between town and sand. </span><a href="https://captainphuket.com/en/attractions/kata-beach" data-zh="查看两个公共入口。">Check the two public entrances</a><span data-zh="">.</span></li>
+ <li><a href="https://www.reddit.com/r/ThailandTourism/comments/1j4755e/" data-zh="一家人的普吉岛游记">A family’s Phuket trip</a><span data-zh="：恐龙公园、Carnival Magic 嘉年华和煎饼摊都很受欢迎，不过有些人行道很挤。">: Dino Park, Carnival Magic and pancake stands were hits; crowded pavements were a downside.</span></li>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1l5h3kq/" data-zh="芭东北边">North Patong</a><span data-zh="：一位常客推荐洛马公园北侧的流动小吃摊。如果摊子没出，可以去公园的美食区。">: one regular liked the food carts north of Loma Park. Carts vary; use the park food court as a backup.</span></li>
+ <li><a href="https://www.reddit.com/r/phuket/comments/1spp0bj/where_do_the_locals_eat_in_patong/" data-zh="不在芭东海滨路上吃什么？">Eating beyond Patong Beach Road</a><span data-zh="网友提到班赞市场、江西冷购物中心的美食广场，以及离海边稍远一些的泰餐小店。">: commenters mentioned Banzaan market, Jungceylon’s food court and small inland Thai eateries.</span></li>
+ <li><strong data-zh="出发前先看看：">See before you go:</strong> <a href="https://www.youtube.com/watch?v=t543KFe258Q" data-zh="卡塔步行街视频">Kata Walking Street video</a> · <a href="https://www.youtube.com/watch?v=oUe4_ToWnRE" data-zh="班赞市场小吃视频">Banzaan food stroll</a><span data-zh="。">.</span></li>
 </ul></section>
-<section id="scams" class="tips" aria-labelledby="scam-title"><div><div class="eyebrow">Travel notes · checked 5 December 2026</div><h2 id="scam-title">Scams &amp; things to watch</h2><p>Based on the <a href="https://www.touristpolice.go.th/post/tpbnews2026103101">31 October 2026 Tourist Police advisory</a> and other travel guidance.</p></div><ul>
- <li><strong>Fake arrival-card sites.</strong> Thailand’s digital arrival card is free. Use <a href="https://tdac.immigration.go.th/">tdac.immigration.go.th</a> directly. <a href="https://www.khaosodenglish.com/tourism/2026/03/29/10-of-foreign-arrivals-used-fake-tdac-sites-immigration-warns/">Immigration renewed its warning in March 2026</a>.</li>
- <li><strong>Jet-ski and boat rental disputes.</strong> Photograph existing damage and read the rental terms. Never leave a passport as a deposit. <a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security">UK travel advice</a>.</li>
- <li><strong>Unofficial rides and unclear fares.</strong> Use an <a href="https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/344719">official airport taxi service</a>, an app or a prearranged transfer. Confirm the total fare or meter before leaving.</li>
- <li><strong>“That attraction is closed.”</strong> Confirm with the venue before accepting an alternative tour, shop stop or ride. Walk away from pressure to buy gems or tailoring.</li>
- <li><strong>Hidden charges.</strong> Check the total before ordering seafood by weight or agreeing to a tour. In nightlife venues, check drink prices and keep track of what you order.</li>
- <li><strong>Unexpected payment links or QR codes.</strong> Contact the business independently before paying. In a payment app, check the recipient and amount. Never share PINs or one-time codes.</li>
- <li><strong>Need help?</strong> Tourist Police: <a href="tel:1155">1155</a>. Emergency: <a href="tel:191">191</a>. If you shared banking details or sent money to a scammer, call your bank using its official number.</li>
+<section id="scams" class="tips" aria-labelledby="scam-title"><div><div class="eyebrow" data-zh="旅行提醒 · 2026 年 12 月 5 日核对">Travel notes · checked 5 December 2026</div><h2 id="scam-title" data-zh="防骗与注意事项">Scams &amp; things to watch</h2><p><span data-zh="参考">Based on the </span><a href="https://www.touristpolice.go.th/post/tpbnews2026103101" data-zh="泰国旅游警察 2026 年 10 月 31 日的提醒">31 October 2026 Tourist Police advisory</a><span data-zh="及其他旅行安全指南。"> and other travel guidance.</span></p></div><ul>
+ <li><strong data-zh="假冒电子入境卡网站。">Fake arrival-card sites.</strong> <span data-zh="泰国电子入境卡可免费填写。请直接访问 ">Thailand’s digital arrival card is free. Use </span><a href="https://tdac.immigration.go.th/">tdac.immigration.go.th</a><span data-zh="。"> directly. </span><a href="https://www.khaosodenglish.com/tourism/2026/03/29/10-of-foreign-arrivals-used-fake-tdac-sites-immigration-warns/" data-zh="泰国移民局于 2026 年 3 月再次发出警告。">Immigration renewed its warning in March 2026</a><span data-zh="">.</span></li>
+ <li><strong data-zh="水上摩托艇和船只租赁纠纷。">Jet-ski and boat rental disputes.</strong> <span data-zh="租用前拍下已有的损伤，仔细看租赁条款。不要把护照当押金交给商家。">Photograph existing damage and read the rental terms. Never leave a passport as a deposit. </span><a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security" data-zh="英国政府旅行建议。">UK travel advice</a><span data-zh="">.</span></li>
+ <li><strong data-zh="非正规车辆和说不清的车费。">Unofficial rides and unclear fares.</strong> <span data-zh="可以选择">Use an </span><a href="https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/344719" data-zh="机场正规出租车">official airport taxi service</a><span data-zh="、网约车或提前安排好的接送。出发前确认总价或是否打表。">, an app or a prearranged transfer. Confirm the total fare or meter before leaving.</span></li>
+ <li><strong data-zh="「那个景点今天关门。」">“That attraction is closed.”</strong> <span data-zh="先向景点本身核实，再决定要不要换行程、到店购物或搭车。如果有人硬推珠宝或定制衣服，直接离开。">Confirm with the venue before accepting an alternative tour, shop stop or ride. Walk away from pressure to buy gems or tailoring.</span></li>
+ <li><strong data-zh="隐藏收费。">Hidden charges.</strong> <span data-zh="点按重量计价的海鲜或答应参加行程前，先问清总价。在酒吧等夜间娱乐场所，提前看清酒水价格，记好自己点了什么。">Check the total before ordering seafood by weight or agreeing to a tour. In nightlife venues, check drink prices and keep track of what you order.</span></li>
+ <li><strong data-zh="来路不明的付款链接或二维码。">Unexpected payment links or QR codes.</strong> <span data-zh="付款前，用自己查到的联系方式向商家核实。在支付软件里核对收款人和金额。不要把支付密码或一次性验证码告诉别人。">Contact the business independently before paying. In a payment app, check the recipient and amount. Never share PINs or one-time codes.</span></li>
+ <li><strong data-zh="需要帮忙？">Need help?</strong> <span data-zh="旅游警察：">Tourist Police: </span><a href="tel:1155">1155</a><span data-zh="。紧急报警：">. Emergency: </span><a href="tel:191">191</a><span data-zh="。如果已经转账给骗子或泄露了银行资料，请拨打银行官方电话。">. If you shared banking details or sent money to a scammer, call your bank using its official number.</span></li>
 </ul></section>
 <p id="storage-status" role="status" class="resultline"></p>
-<section class="tips" aria-labelledby="tips-title"><div><div class="eyebrow">A few things to know</div><h2 id="tips-title">Before we head out</h2><p>Keep plans flexible and check the details before setting off.</p></div><ul><li>For beach days, follow lifeguard advice and stay out of the water when red flags are flying.</li><li>For boat trips, check weather, minimum ages and correctly fitted child life jackets.</li><li>Opening hours, prices and child restrictions can change. The links on each card lead to more details.</li><li>Saved ideas stay on this browser and device; they aren’t shared automatically with the rest of the family.</li></ul></section>
-</main><footer class="wrap footer"><p>Details checked December 2026</p><p><a href="https://github.com/GowangInc/phuket-family-guide/edit/main/places.js" target="_blank" rel="noopener noreferrer">Edit added places and prices ↗</a> · <a href="https://github.com/GowangInc/phuket-family-guide/edit/main/index.html" target="_blank" rel="noopener noreferrer">Edit the guide ↗</a></p></footer>
+<section class="tips" aria-labelledby="tips-title"><div><div class="eyebrow" data-zh="几个实用提醒">A few things to know</div><h2 id="tips-title" data-zh="出门前看一眼">Before we head out</h2><p data-zh="计划留点余地，出发前再确认当天的情况。">Keep plans flexible and check the details before setting off.</p></div><ul><li data-zh="去海边时听从救生员指示，挂红旗就不要下水。">For beach days, follow lifeguard advice and stay out of the water when red flags are flying.</li><li data-zh="出海前查看天气和最低参加年龄，并确认有适合孩子体型的救生衣。">For boat trips, check weather, minimum ages and correctly fitted child life jackets.</li><li data-zh="开放时间、价格和儿童限制可能会变。点卡片上的链接可以查看详情。">Opening hours, prices and child restrictions can change. The links on each card lead to more details.</li><li data-zh="收藏保存在当前设备的浏览器里，不会自动同步给家人。">Saved ideas stay on this browser and device; they aren’t shared automatically with the rest of the family.</li></ul></section>
+</main><footer class="wrap footer"><p data-zh="信息于 2026 年 12 月核对">Details checked December 2026</p><p><a href="https://github.com/GowangInc/phuket-family-guide/edit/main/places.js" target="_blank" rel="noopener noreferrer" data-zh="编辑新增地点与价格 ↗">Edit added places and prices ↗</a> · <a href="https://github.com/GowangInc/phuket-family-guide/edit/main/index.html" target="_blank" rel="noopener noreferrer" data-zh="编辑指南 ↗">Edit the guide ↗</a> · <a href="https://github.com/GowangInc/phuket-family-guide/edit/main/guide-zh.js" target="_blank" rel="noopener noreferrer" data-zh="编辑中文地点与价格 ↗">Edit Chinese listings and prices ↗</a></p></footer>
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 <script src="places.js?v=6"></script>
+<script src="guide-zh.js?v=1"></script>
 <script>
 // EDITING: Keep every existing id unchanged when editing text or reordering entries: favourites use it.
-// To add a place, give it a unique id, its location and photo details, and a price in places.js.
+// To add a place, give it a unique id, location and photo details, a price in places.js, and Chinese text in guide-zh.js.
 // Removed places disappear from the guide but their saved IDs remain if the same place is later restored.
 const activities = [
 {id:'kata-beach', title:'Kata Beach', area:'Kata', kind:'Beach', description:'Sandcastles, a paddle and a slow morning by the sea. Use the south access off Pak Bang Road.', note:'Swim only when conditions are safe and follow lifeguard flags.', source:'https://www.tourismthailand.org/Attraction/hat-kata'},
@@ -126,8 +134,8 @@ const activities = [
 {id:'briley', title:'Briley Chicken and Rice', area:'Inland Patong', kind:'Restaurant', description:'A favourite on r/phuket for chicken rice and an easy choice for a quick lunch.', note:'Check the current branch on Nanai Road and the hours before heading inland.', source:'https://www.phuket101.net/briley-chicken-rice/'}
 ];
 const hotels = {
- Kata: {title:'Pamookkoo Resort', address:'70/1 Kata Road', lat:7.818313, lng:98.300586, source:'https://www.katagroup.com/pamookkoo/', image:'https://www.katagroup.com/pamookkoo/wp-content/uploads/sites/3/2026/09/PMK-Overview14.jpg', note:'Use Pak Bang Road for the south beach entrance and the canal lane for the north. There’s no public shortcut through Club Med.'},
- Patong: {title:'Andaman Embrace Patong', address:'2 Hatpatong Road', lat:7.899453, lng:98.298864, source:'https://www.andamanembrace.com/location/', image:'https://www.andamanembrace.com/wp-content/uploads/2022/09/Cover-Andaman-Embrace-Patong-e1669097796380.jpg', credit:'https://www.andamanembrace.com/', note:'Loma Park and the north beachfront are the shortest stops. Use Rat-U-Thit Road for the mall and market if you’d rather skip Bangla Road.'}
+ Kata: {id:'hotel-kata', title:'Pamookkoo Resort', address:'70/1 Kata Road', lat:7.818313, lng:98.300586, source:'https://www.katagroup.com/pamookkoo/', image:'https://www.katagroup.com/pamookkoo/wp-content/uploads/sites/3/2026/09/PMK-Overview14.jpg', note:'Use Pak Bang Road for the south beach entrance and the canal lane for the north. There’s no public shortcut through Club Med.'},
+ Patong: {id:'hotel-patong', title:'Andaman Embrace Patong', address:'2 Hatpatong Road', lat:7.899453, lng:98.298864, source:'https://www.andamanembrace.com/location/', image:'https://www.andamanembrace.com/wp-content/uploads/2022/09/Cover-Andaman-Embrace-Patong-e1669097796380.jpg', credit:'https://www.andamanembrace.com/', note:'Loma Park and the north beachfront are the shortest stops. Use Rat-U-Thit Road for the mall and market if you’d rather skip Bangla Road.'}
 };
 const landmarks = [
  {id:'kata-north', title:'Kata Beach · crab sculpture and north access', description:'Follow the public lane beside the canal and look for the giant crab sculpture near OZO. Keep clear of the canal outlet when swimming.', source:'https://captainphuket.com/en/attractions/kata-beach'},
@@ -181,35 +189,61 @@ function withLocation(idea) {
 }
 const ranked = [...activities.map(withLocation), ...supplemental].sort((a,b)=>a.km-b.km);
 const mapPlaces = [...ranked,...landmarks.map(withLocation)].sort((a,b)=>a.km-b.km);
+const translation = typeof zhGuide === 'undefined' ? null : zhGuide;
+const languageKey = 'phuket-guide-language';
+const languageToggle = document.querySelector('#language-toggle');
+let chinese = false;
+try { chinese = !!translation && localStorage.getItem(languageKey) === 'zh-Hans'; } catch (_) {}
+const t = (en, zh) => chinese ? (zh ?? en) : en;
+const placeText = (place, field) => chinese ? (translation.places[place.id]?.[field] ?? place[field]) : place[field];
+const priceText = id => chinese ? (translation.prices[id] ?? prices[id]) : prices[id];
+const kindNames = {Nature:'自然', Beach:'海滩', Play:'游乐', Culture:'文化体验', Food:'市集与小吃', Boat:'出海', Restaurant:'餐厅', Animals:'动物', Temples:'寺庙与神祠'};
+const staticCopy = [['[data-zh]', 'zh', null], ['[data-zh-label]', 'zhLabel', 'aria-label'], ['[data-zh-placeholder]', 'zhPlaceholder', 'placeholder']].flatMap(([selector,key,attribute]) =>
+ Array.from(document.querySelectorAll(selector), element => [element, attribute, attribute ? element.getAttribute(attribute) : element.textContent, element.dataset[key]])
+);
+const boatPrices = document.querySelectorAll('[data-price]');
+function applyLanguage() {
+ document.documentElement.lang = t('en','zh-Hans');
+ languageToggle.lang = t('zh-Hans','en');
+ languageToggle.textContent = t('简体中文','English');
+ staticCopy.forEach(([element,attribute,en,zh]) => {
+  if (attribute) element.setAttribute(attribute,t(en,zh));
+  else element.textContent = t(en,zh);
+ });
+ boatPrices.forEach(line => { line.textContent = priceText(line.dataset.price); });
+}
 function external(href,label) {
  const a=document.createElement('a'); a.href=href; a.textContent=label; a.target='_blank'; a.rel='noopener noreferrer'; return a;
 }
 function photo(place, extra='') {
- const link=external(place.credit || place.source,''); link.className=`photo ${extra}`.trim(); link.setAttribute('aria-label', `Photo source for ${place.title}`);
- const image=document.createElement('img'); image.src=place.image; image.alt=place.caption || place.title; image.loading='lazy'; image.decoding='async';
- image.addEventListener('error', () => { link.classList.add('photo-error'); image.remove(); link.textContent='Open photo source ↗'; }, {once:true});
+ const title = placeText(place,'title');
+ const link=external(place.credit || place.source,''); link.className=`photo ${extra}`.trim(); link.setAttribute('aria-label', t(`Photo source for ${title}`, `查看照片来源：${title}`));
+ const image=document.createElement('img'); image.src=place.image; image.alt=placeText(place,'caption') || title; image.loading='lazy'; image.decoding='async';
+ image.addEventListener('error', () => { link.classList.add('photo-error'); image.remove(); link.textContent=t('Open photo source ↗','查看照片来源 ↗'); }, {once:true});
  link.append(image); return link;
 }
 function priceLine(id) {
- const price=document.createElement('p'); price.className='price'; price.textContent=prices[id]; return price;
+ const price=document.createElement('p'); price.className='price'; price.textContent=priceText(id); return price;
 }
-document.querySelectorAll('[data-price]').forEach(line => { line.textContent = prices[line.dataset.price]; });
 function welfareLine(id) {
- const text = animalWelfare[id];
+ const text = t(animalWelfare[id], translation?.welfare[id]);
  const [label, detail] = text.split(' · ');
  const line = document.createElement('p'); line.className = 'welfare';
  const heading = document.createElement('strong'); heading.textContent = label;
  line.append(heading, ` · ${detail}`); return line;
 }
 function distance(place) {
- if (place.km === 0) return 'At the hotel';
- return `${place.mode === 'walking' ? 'Walk' : 'Ride'} · ${place.km < 1 ? `${Math.round(place.km*100)*10} m` : `${place.km.toFixed(1)} km`}`;
+ if (place.km === 0) return t('At the hotel','酒店内');
+ const length = place.km < 1 ? `${Math.round(place.km*100)*10}${t(' m',' 米')}` : `${place.km.toFixed(1)}${t(' km',' 公里')}`;
+ return `${place.mode === 'walking' ? t('Walk','步行') : t('Ride','乘车')} · ${length}`;
 }
 function directionLink(place) {
  const hotel=hotels[place.base];
  const query = new URLSearchParams({api:'1', origin:`${hotel.title}, Phuket`, destination:`${place.lat},${place.lng}`, travelmode:place.mode});
- const link=external('https://www.google.com/maps/dir/?'+query, place.mode === 'walking' ? 'Walking directions ↗' : 'Driving directions ↗');
- link.setAttribute('aria-label', `${link.textContent} to ${place.title} from ${hotel.title}`); return link;
+ const walking = place.mode === 'walking';
+ const title = placeText(place,'title'), hotelName = placeText(hotel,'title');
+ const link=external('https://www.google.com/maps/dir/?'+query, walking ? t('Walking directions ↗','步行路线 ↗') : t('Driving directions ↗','乘车路线 ↗'));
+ link.setAttribute('aria-label', t(`${link.textContent} to ${title} from ${hotelName}`, `从${hotelName}到${title}的${walking ? '步行' : '乘车'}路线`)); return link;
 }
 const grid = document.querySelector('#grid');
 const empty = document.querySelector('#empty');
@@ -221,39 +255,52 @@ const categoryNotes = document.querySelectorAll('[data-guide]');
 // Keep this key and the site's web address unchanged across updates to preserve device-local favourites.
 const storageKey = 'phuket-guide-favourites-v1';
 let saved = new Set();
-try { const value = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Array.isArray(value)) saved = new Set(value); } catch (_) { document.querySelector('#storage-status').textContent = 'This browser cannot access saved favourites. You can still browse the guide.'; }
+let storageIssue = '';
+try { const value = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Array.isArray(value)) saved = new Set(value); } catch (_) { storageIssue = 'read'; }
 let filter;
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
 function render() {
  const q = search.value.trim().toLowerCase();
- const visible = ranked.filter(a => (filter === 'Activities' ? a.kind !== 'Restaurant' : filter === 'Saved' ? saved.has(a.id) : a.kind === filter) && [a.title,a.area,a.kind,a.description,a.note,animalWelfare[a.id],hotels[a.base].title].join(' ').toLowerCase().includes(q));
+ const visible = ranked.filter(a => {
+  if (!(filter === 'Activities' ? a.kind !== 'Restaurant' : filter === 'Saved' ? saved.has(a.id) : a.kind === filter)) return false;
+  if (!q) return true;
+  const hotel = hotels[a.base];
+  return [a.title,a.area,a.kind,a.description,a.note,animalWelfare[a.id],hotel.title,kindNames[a.kind],translation?.places[hotel.id]?.title,translation?.welfare[a.id],...Object.values(translation?.places[a.id] ?? {})].join(' ').toLowerCase().includes(q);
+ });
  grid.querySelectorAll('.card').forEach(card => card.remove());
  visible.forEach(a => {
   const card = document.createElement('article'); card.className = 'card';
   const art = document.createElement('div'); art.className = 'card-art'; art.dataset.kind = a.kind;
-  const label = document.createElement('span'); label.className = 'art-label'; label.textContent = a.kind + ' / Phuket';
-  const save = document.createElement('button'); save.className = 'save'; save.type = 'button'; save.innerHTML = heart; save.setAttribute('aria-pressed', String(saved.has(a.id))); save.setAttribute('aria-label', (saved.has(a.id) ? 'Remove ' : 'Save ') + a.title + (saved.has(a.id) ? ' from favourites' : ' to favourites'));
-  save.addEventListener('click', () => { if(saved.has(a.id)) saved.delete(a.id); else saved.add(a.id); try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch (_) { document.querySelector('#storage-status').textContent = 'Your browser could not save favourites; they may disappear when you leave.'; } render(); const next = [...grid.querySelectorAll('.save')].find(button => button.dataset.id === a.id); (next || document.querySelector('[data-filter=\"Saved\"]')).focus(); });
+  const label = document.createElement('span'); label.className = 'art-label'; label.textContent = t(`${a.kind} / Phuket`, `${kindNames[a.kind]} / 普吉岛`);
+  const name = placeText(a,'title'), isSaved = saved.has(a.id);
+  const save = document.createElement('button'); save.className = 'save'; save.type = 'button'; save.innerHTML = heart; save.setAttribute('aria-pressed', String(isSaved)); save.setAttribute('aria-label', isSaved ? t(`Remove ${name} from favourites`, `取消收藏：${name}`) : t(`Save ${name} to favourites`, `收藏：${name}`));
+  save.addEventListener('click', () => { if(saved.has(a.id)) saved.delete(a.id); else saved.add(a.id); try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch (_) { storageIssue = 'write'; } render(); const next = [...grid.querySelectorAll('.save')].find(button => button.dataset.id === a.id); (next || document.querySelector('[data-filter="Saved"]')).focus(); });
   save.dataset.id = a.id;
   art.append(photo(a),label,save);
   const body = document.createElement('div'); body.className = 'card-body';
-  const place = document.createElement('span'); place.className = 'place'; place.textContent = a.area;
-  const title = document.createElement('h3'); title.textContent = a.title;
-  const desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = a.description;
-  const proximity = document.createElement('p'); proximity.className = 'distance'; proximity.textContent = a.km === 0 ? distance(a) : `${distance(a)} from ${hotels[a.base].title}`;
-  const note = document.createElement('p'); note.className = 'note'; note.textContent = a.note;
+  const place = document.createElement('span'); place.className = 'place'; place.textContent = placeText(a,'area');
+  const title = document.createElement('h3'); title.textContent = name;
+  const desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = placeText(a,'description');
+  const proximity = document.createElement('p'); proximity.className = 'distance';
+  const route = distance(a), hotelName = placeText(hotels[a.base],'title');
+  proximity.textContent = a.km === 0 ? route : t(`${route} from ${hotelName}`, `从${hotelName}出发 · ${route}`);
+  const note = document.createElement('p'); note.className = 'note'; note.textContent = placeText(a,'note');
   const footer = document.createElement('div'); footer.className = 'card-footer';
-  const source=external(a.source,'Venue details ↗'); source.setAttribute('aria-label','Venue details for '+a.title);
+  const source=external(a.source,t('Venue details ↗','场所详情 ↗')); source.setAttribute('aria-label',t(`Venue details for ${name}`, `查看${name}的详情`));
   footer.append(source);
   if (a.km > 0) footer.append(directionLink(a));
   body.append(place,title,proximity,priceLine(a.id));
   if (a.kind === 'Animals') body.append(welfareLine(a.id));
   body.append(desc,note);
-  if (a.caption) { const credit=document.createElement('p'); credit.className='photo-credit'; credit.append(external(a.credit || a.source,a.caption)); body.append(credit); }
+  if (a.caption) { const credit=document.createElement('p'); credit.className='photo-credit'; credit.append(external(a.credit || a.source,placeText(a,'caption'))); body.append(credit); }
   body.append(footer); card.append(art,body); grid.insertBefore(card, empty);
  });
  empty.style.display = visible.length ? 'none' : 'block';
- count.textContent = `${visible.length} ${visible.length === 1 ? 'idea' : 'ideas'} to explore`;
+ count.textContent = t(`${visible.length} ${visible.length === 1 ? 'idea' : 'ideas'} to explore`, `共 ${visible.length} 个去处`);
+ document.querySelector('#storage-status').textContent = {
+  read:t('This browser cannot access saved favourites. You can still browse the guide.','此浏览器无法读取收藏，仍可浏览指南。'),
+  write:t('Your browser could not save favourites; they may disappear when you leave.','此浏览器无法保存收藏，离开页面后收藏可能会消失。')
+ }[storageIssue] || '';
  savedCount.textContent = ranked.reduce((total, place) => total + Number(saved.has(place.id)), 0);
 }
 function selectCategory(button) {
@@ -265,7 +312,18 @@ function selectCategory(button) {
 buttons.forEach(button => button.addEventListener('click', () => selectCategory(button)));
 search.addEventListener('input', render);
 const requestedCategory = new URLSearchParams(location.search).get('category');
+applyLanguage();
 selectCategory(buttons.find(button => button.dataset.filter.toLowerCase() === requestedCategory) || buttons[0]);
+if (translation) {
+ languageToggle.hidden = false;
+ languageToggle.addEventListener('click', () => {
+  chinese = !chinese;
+  try { localStorage.setItem(languageKey,t('en','zh-Hans')); } catch (_) {}
+  applyLanguage();
+  render();
+  document.dispatchEvent(new Event('guide-language-change'));
+ });
+}
 </script>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
@@ -282,7 +340,8 @@ window.addEventListener('DOMContentLoaded', () => {
    maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
  } else mapElement.hidden = true;
- function showArea() {
+ function showArea(refit = true) {
+  const opened = refit ? null : list.querySelector('button[aria-pressed=true]')?.dataset.place;
   const hotel = hotels[base];
   const byDistance = range === 'nearby' || range === 'farther';
   const mode = range === 'farther' ? 'driving' : 'walking';
@@ -290,23 +349,26 @@ window.addEventListener('DOMContentLoaded', () => {
   tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.walk === base)));
   ranges.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.range === range)));
   const view = {farther:'outings by road', Restaurant:'walkable restaurants', nearby:'nearby things to do', Animals:'animal venues', Temples:'temples and shrines'}[range];
-  note.textContent = `${stops.length} ${view} from ${hotel.title}. ${hotel.note}`;
+  const viewZh = {farther:'适合乘车去的地方', Restaurant:'可步行到达的餐厅', nearby:'附近的活动地点', Animals:'可以看动物的地方', Temples:'寺庙和神祠'}[range];
+  const hotelName = placeText(hotel,'title'), hotelNote = placeText(hotel,'note');
+  note.textContent = t(`${stops.length} ${view} from ${hotelName}. ${hotelNote}`, `从${hotelName}出发，可选 ${stops.length} 个${viewZh}。${hotelNote}`);
   pins?.clearLayers();
-  map?.fitBounds([hotel,...stops].map(p=>[p.lat,p.lng]), {padding:[28,28], maxZoom:17, animate:false});
+  if (refit) map?.fitBounds([hotel,...stops].map(p=>[p.lat,p.lng]), {padding:[28,28], maxZoom:17, animate:false});
   list.replaceChildren();
   const choices = [];
   [hotel,...stops].forEach((place,index) => {
    const lodgings = index === 0;
    const label = lodgings ? 'H' : String(index);
    const stop = document.createElement('li'); stop.className = lodgings ? 'walk-stop hotel-stop' : 'walk-stop';
-   const button = document.createElement('button'); button.type = 'button'; button.textContent = `${label}. ${place.title}`; button.setAttribute('aria-pressed','false');
+   const title = placeText(place,'title');
+   const button = document.createElement('button'); button.type = 'button'; button.textContent = `${label}. ${title}`; button.dataset.place = place.id; button.setAttribute('aria-pressed','false');
    choices.push(button);
    const info = document.createElement('div');
-   const km = document.createElement('p'); km.className='distance'; km.textContent = lodgings ? place.address : distance(place);
-   const tip = document.createElement('p'); tip.textContent = lodgings ? 'Hotel and starting point' : (place.note || place.description);
+   const km = document.createElement('p'); km.className='distance'; km.textContent = lodgings ? placeText(place,'address') : distance(place);
+   const tip = document.createElement('p'); tip.textContent = lodgings ? t('Hotel and starting point','酒店与出发点') : (placeText(place,'note') || placeText(place,'description'));
    const links = document.createElement('div'); links.className='walk-links';
-   const site = external(place.source,lodgings ? 'Hotel website ↗' : 'Venue details ↗');
-   site.setAttribute('aria-label', `${lodgings ? 'Hotel website' : 'Venue details'} for ${place.title}`);
+   const site = external(place.source,lodgings ? t('Hotel website ↗','酒店官网 ↗') : t('Venue details ↗','场所详情 ↗'));
+   site.setAttribute('aria-label', lodgings ? t(`Hotel website for ${title}`, `${title}的官网`) : t(`Venue details for ${title}`, `查看${title}的详情`));
    links.append(site);
    if (!lodgings && place.km > 0) links.append(directionLink(place));
    info.append(map ? button : document.createTextNode(button.textContent), km);
@@ -314,14 +376,14 @@ window.addEventListener('DOMContentLoaded', () => {
    const welfare = place.kind === 'Animals' ? welfareLine(place.id) : null;
    if (welfare) info.append(welfare);
    info.append(tip, links);
-   if (place.caption) { const caption=document.createElement('p'); caption.className='photo-credit'; caption.textContent=place.caption; info.append(caption); }
+   if (place.caption) { const caption=document.createElement('p'); caption.className='photo-credit'; caption.textContent=placeText(place,'caption'); info.append(caption); }
    stop.append(photo(place),info); list.append(stop);
    if (!map) return;
    const icon = L.divIcon({className:lodgings ? 'map-pin hotel-pin' : 'map-pin', html:label, iconSize:[28,28]});
-   const pin = L.marker([place.lat,place.lng], {icon, title:place.title, alt:place.title, zIndexOffset:lodgings ? 1000 : 0}).addTo(pins);
-   pin.getElement().setAttribute('aria-label', place.title);
+   const pin = L.marker([place.lat,place.lng], {icon, title, alt:title, zIndexOffset:lodgings ? 1000 : 0}).addTo(pins);
+   pin.getElement().setAttribute('aria-label', title);
    const popup = document.createElement('div');
-   const name = document.createElement('strong'); name.textContent = place.title;
+   const name = document.createElement('strong'); name.textContent = title;
    const popupDetail=document.createElement('span'); popupDetail.className='popup-detail'; popupDetail.textContent=km.textContent;
    popup.append(photo(place,'popup-photo'),name,popupDetail);
    if (!lodgings) {
@@ -331,13 +393,25 @@ window.addEventListener('DOMContentLoaded', () => {
    }
    popup.append(links.cloneNode(true));
    pin.bindPopup(popup);
-   pin.on('popupopen', () => choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button))));
+   pin.on('popupopen', () => {
+    choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    pin.getPopup().getElement().querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label',t('Close popup','关闭地点详情'));
+   });
    pin.on('popupclose', () => button.setAttribute('aria-pressed','false'));
    button.addEventListener('click', () => { map.panTo(pin.getLatLng()); pin.openPopup(); });
+   if (place.id === opened) pin.openPopup();
   });
  }
  tabs.forEach(tab => tab.addEventListener('click', () => { base=tab.dataset.walk; showArea(); }));
  ranges.forEach(button => button.addEventListener('click', () => { range=button.dataset.range; showArea(); }));
+ function localizeMapControls() {
+  for (const [selector,label] of [['.leaflet-control-zoom-in',t('Zoom in','放大地图')], ['.leaflet-control-zoom-out',t('Zoom out','缩小地图')]]) {
+   const control = mapElement.querySelector(selector);
+   if (control) { control.title = label; control.setAttribute('aria-label',label); }
+  }
+ }
+ document.addEventListener('guide-language-change', () => { localizeMapControls(); showArea(false); });
+ localizeMapControls();
  showArea();
 });
 </script>
